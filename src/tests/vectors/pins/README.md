@@ -22,7 +22,7 @@ repository holds it the way it holds test262: as the archive of one named revisi
 
 ```bash
 dotnet run --project src/compositions/Broiler.VM.Composition.JavaScript.Conformance -c Release -- \
-  --vectors src/tests/vectors/pins/broiler-js-vectors-798713ab6ed6169bea030df4729a6c0941d54d2a.tar.gz \
+  --vectors src/tests/vectors/pins/broiler-js-vectors-66e1f819664371eb26d1ddd3686e094f3d950f96.tar.gz \
   --expect src/tests/vectors/pins/vectors.pin --report vectors-report.tsv
 ```
 

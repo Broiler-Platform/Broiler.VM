@@ -5,7 +5,7 @@
 // ----------------------
 // Relevant units:   48
 // Annotated:        48/48
-// Exempt:           15
+// Exempt:           16
 // Human-reviewed:   0/48
 // IP risk:          Medium
 // Security risk:    High
@@ -124,7 +124,7 @@ internal sealed partial class JsRealm
     ];
 
     /// <summary>Builds <c>RegExp</c>, <c>RegExp.prototype</c>, and the String methods that take one.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=83EB46
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=933111
     // Broiler-Human:        PENDING
     private void SetupRegExp()
     {
@@ -195,6 +195,8 @@ internal sealed partial class JsRealm
 
             return JsValue.String(RegExpEscaped(engine, given.AsString()));
         });
+
+        SetupRegExpLegacy(regExpConstructor);
 
         Making(prototype, "exec", 1, (engine, thisValue, arguments) =>
         {
@@ -298,12 +300,18 @@ internal sealed partial class JsRealm
         // ANNEX B'S `compile` RE-INITIALISES THE RECEIVER IN PLACE (JSP-7, JSC-239): a RegExp
         // pattern lends its source and flags and may not be given flags of its own, anything else is
         // converted - the pattern, then the flags - and `lastIndex` is set to 0 last, through a
-        // throwing `Set`.
+        // throwing `Set`. A RegExp of another realm, and a subclass's, is refused before any of it
+        // (JSD-0096).
         Method(prototype, "compile", 2, (engine, thisValue, arguments) =>
         {
             if (thisValue.AsObjectOrNull() is not RegExpObject target)
             {
                 return engine.ThrowTypeError("RegExp.prototype.compile requires a RegExp receiver");
+            }
+
+            if (!ReferenceEquals(target.Matcher.Realm, this) || !target.LegacyFeatures)
+            {
+                return engine.ThrowTypeError("RegExp.prototype.compile called on a RegExp of another realm or of a subclass");
             }
 
             var pattern = ArgOfRegExp(arguments, 0);
@@ -995,7 +1003,7 @@ internal sealed partial class JsRealm
     /// <c>lastIndex</c> is left where the per-position walk would have left it.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=1B5C34
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=CFD1B1
     // Broiler-Human:        PENDING
     private JsValue RegExpSymbolSplit(
         JsEngine engine, JsValue receiver, JsValue argument, JsValue bound)
@@ -1051,6 +1059,7 @@ internal sealed partial class JsRealm
                     break;
                 }
 
+                RegExpRemember(pristine, input, match);
                 at = match.Index;
                 pristine.LastIndex = JsValue.Number(match.End);
                 end = Math.Min(match.End, size);
@@ -1543,7 +1552,7 @@ internal sealed partial class JsRealm
     /// construction - answers <c>%RegExp.prototype%</c>.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=9C36B2
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=3; Fingerprint=850122
     // Broiler-Human:        PENDING
     private RegExpObject RegExpConstruct(
         JsEngine engine, JsValue pattern, JsValue flags, bool patternIsRegExp, JsValue newTarget)
@@ -1575,6 +1584,7 @@ internal sealed partial class JsRealm
             chosen.Type == JsType.Undefined ? string.Empty : engine.ToStringValue(chosen));
 
         made.Prototype = prototype;
+        made.LegacyFeatures = newTarget.AsObjectOrNull() is not { } constructor || ReferenceEquals(constructor, regExpFunction);
         return made;
     }
 
@@ -1605,9 +1615,9 @@ internal sealed partial class JsRealm
     }
 
     /// <summary>One <c>exec</c>, answering the match itself rather than an Array.</summary>
-    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=5EECF2
+    // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=2EBA83
     // Broiler-Human:        PENDING
-    private static RegExpMatch? RegExpMatchOne(
+    private RegExpMatch? RegExpMatchOne(
         JsEngine engine, RegExpObject target, string input)
     {
         engine.Charge(16);
@@ -1674,6 +1684,7 @@ internal sealed partial class JsRealm
             match.Slots[0]++;
         }
 
+        RegExpRemember(target, input, match);
         return match;
     }
 
@@ -2037,6 +2048,14 @@ internal sealed partial class JsRealm
         // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=04FA88
         // Broiler-Human:        PENDING
         internal bool Unicode { get; private set; }
+
+        /// <summary>
+        /// The proposal's <c>[[LegacyFeaturesEnabled]]</c>: whether <c>%RegExp%</c> itself made it and no subclass
+        /// did, so that its matches are what the legacy static properties answer and <c>compile</c> takes it (JSD-0096).
+        /// </summary>
+        // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=2D0A53
+        // Broiler-Human:        PENDING
+        internal bool LegacyFeatures { get; set; } = true;
 
         /// <summary>Where the next <c>g</c> or <c>y</c> search starts, as the guest last left it.</summary>
         // Broiler-AI:           Origin=AI; IP=Medium; Security=Medium; Resources=4; Fingerprint=D28876

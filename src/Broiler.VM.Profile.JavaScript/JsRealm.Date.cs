@@ -3,21 +3,19 @@
 //
 // Broiler Code Assurance
 // ----------------------
-// Relevant units:   20
-// Annotated:        20/20
+// Relevant units:   18
+// Annotated:        18/18
 // Exempt:           9
-// Human-reviewed:   0/20
+// Human-reviewed:   0/18
 // IP risk:          Low
 // Security risk:    Medium
 // Criteria:         1/0
 // Resource impact:  2/10 max
-// Unverified:       20
+// Unverified:       18
 //
 // GENERATED - DO NOT EDIT MANUALLY
 
 using System;
-using System.Globalization;
-using System.Text;
 using Broiler.ECMAScript.Intl;
 using Broiler.ECMAScript.Time;
 
@@ -35,7 +33,7 @@ namespace Broiler.VM.Profile.JavaScript;
 /// them - would be an <c>ArgumentOutOfRangeException</c> in a conversion where the language answers
 /// a number. Since milestone SJL-6.4 (JSD-0073) the arithmetic, the Date string grammar and the
 /// renderings are the shared library's, <c>Broiler.ECMAScript.Time</c>: <c>EcmaTime</c> over doubles,
-/// <c>EcmaDateParser</c> in this profile's dialect and <c>EcmaDateFormatter</c>. What stays here is
+/// <c>EcmaDateParser</c> in the web's dialect and <c>EcmaDateFormatter</c>. What stays here is
 /// the adapters: argument conversion and its order, the time value's storage, the charge,
 /// <c>toISOString</c>'s <c>RangeError</c>, <c>toJSON</c>'s object protocol and <c>toLocale*</c>'s
 /// routing. The only clock call in the file is the one that reads the current instant.
@@ -591,7 +589,7 @@ internal sealed partial class JsRealm
     // ---- parsing ---------------------------------------------------------------------------------
 
     /// <summary>
-    /// <c>Date.parse</c> and the string constructor: the shared parser, in this profile's dialect.
+    /// <c>Date.parse</c> and the string constructor: the shared parser, in the web's dialect.
     /// </summary>
     /// <remarks>
     /// <para>
@@ -601,104 +599,26 @@ internal sealed partial class JsRealm
     /// it was before SJL-6.4 (the split JSD-0065, decision 2, made for number parsing).
     /// </para>
     /// <para>
-    /// <b>The dialect is this profile's</b>, <c>DateParseDialect.BroilerVM</c>: the Date Time String Format
-    /// with a day past its month's length carried into the next month, and for any other text the textual
-    /// reading of the renderings, which reads a sign and digits as a year, so that the renderings of
-    /// negative years read back (correction P9). A local result - a date-time form with no offset, or a
-    /// textual form with no zone - is read in the realm's local time.
-    /// </para>
-    /// <para>
-    /// <b>A textual form that names a zone is read in that one, whichever the realm's is</b> (JSC-365). The
-    /// dialect knows a zone by <c>GMT</c> and <c>UTC</c>, passes over what else a text calls one and answers that it
-    /// has none; <see cref="DateStatedOffset"/> looks for it here, and can go when the dialect does.
+    /// <b>The dialect is the web's</b>, <c>DateParseDialect.Web</c> (JSC-367): the Date Time String Format, and every
+    /// other text as the browsers built on V8 read it, which is what pages are written against. A text that names its
+    /// zone is read in that one, whichever the realm's is. A local result - a date-time form with no offset, or any
+    /// other text with no zone - is read in the realm's local time.
     /// </para>
     /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=B07025
+    // Broiler-AI:           Origin=AI; IP=Low; Security=Medium; Resources=2; Fingerprint=753D37
     // Broiler-Falsified-If: Date.parse charges a total, or exhausts at a point, other than length + 1 at entry
     // Broiler-Human:        PENDING
     private static double DateParseText(JsEngine engine, string text)
     {
         engine.Charge(1UL);
-        var (kind, value) = EcmaDateParser.Parse(text, DateParseDialect.BroilerVM, engine.WorkCharge);
+        var (kind, value) = EcmaDateParser.Parse(text, DateParseDialect.Web, engine.WorkCharge);
 
         return kind switch
         {
             EcmaParsedKind.Utc => value,
-            EcmaParsedKind.Local => EcmaTime.TimeClip(
-                DateStatedOffset(text) is { } minutes ? value - (minutes * 60_000d) : engine.LocalTimeZone.UtcOf(value)),
+            EcmaParsedKind.Local => EcmaTime.TimeClip(engine.LocalTimeZone.UtcOf(value)),
             _ => double.NaN,
         };
-    }
-
-    /// <summary>The zones a date's text may name by letters, and their offsets in minutes.</summary>
-    /// <remarks>
-    /// They are the ones mail may name so (RFC 5322, section 4.3) and V8 reads. There are no others, because there is no
-    /// saying which zone they are: <c>IST</c> is India's, Ireland's and Israel's.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=0; Fingerprint=FA7802
-    // Broiler-Human:        PENDING
-    private static readonly (string Name, int Minutes)[] DateZoneNames =
-    [
-        ("Z", 0), ("UT", 0), ("GMT", 0), ("UTC", 0),
-        ("EST", -5 * 60), ("EDT", -4 * 60), ("CST", -6 * 60), ("CDT", -5 * 60),
-        ("MST", -7 * 60), ("MDT", -6 * 60), ("PST", -8 * 60), ("PDT", -7 * 60),
-    ];
-
-    /// <summary>
-    /// The offset from UTC, in minutes, that a date's textual form states, or nothing: <c>+0530</c> or <c>-5</c>
-    /// after a time of day, and a zone's name, in any case, after a number, the last of them where there are two.
-    /// </summary>
-    /// <remarks>
-    /// So every other engine reads <c>Fri, 01 Jan 2027 12:00:00 -0500</c>, which is how mail, feeds and many servers
-    /// write a date. A text in the Date Time String Format has no blank in it, and is one word here that states nothing.
-    /// </remarks>
-    // Broiler-AI:           Origin=AI; IP=Low; Security=Low; Resources=1; Fingerprint=840756
-    // Broiler-Human:        PENDING
-    private static int? DateStatedOffset(ReadOnlySpan<char> text)
-    {
-        int? stated = null;
-        var number = false;
-        var clock = false;
-
-        foreach (var range in text.SplitAny('\t', ' ', ','))
-        {
-            var word = text[range];
-
-            if (word.IsEmpty)
-            {
-                continue;
-            }
-
-            // WHAT FOLLOWS A PARENTHESIS IS A COMMENT, to the dialect as well: `+0000 (UTC)`.
-            if (word[0] == '(')
-            {
-                break;
-            }
-
-            if (char.IsAsciiDigit(word[0]))
-            {
-                number = true;
-                clock |= word.Contains(':');
-            }
-            else if (clock && word[0] is '+' or '-' && word.Length is > 1 and <= 5 &&
-                int.TryParse(word[1..], NumberStyles.None, CultureInfo.InvariantCulture, out var digits))
-            {
-                var minutes = word.Length <= 3 ? digits * 60 : (digits / 100 * 60) + (digits % 100);
-                stated = word[0] == '-' ? -minutes : minutes;
-            }
-            else if (number)
-            {
-                foreach (var (name, minutes) in DateZoneNames)
-                {
-                    if (Ascii.EqualsIgnoreCase(word, name))
-                    {
-                        stated = minutes;
-                    }
-                }
-            }
-        }
-
-        return stated;
     }
 
     /// <summary>A Date: an ordinary object carrying one number.</summary>

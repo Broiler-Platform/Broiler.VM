@@ -14,7 +14,7 @@ vectors.
 | Time arithmetic | `Day`, `TimeWithinDay`, `DaysInYear`, `InLeapYear`, `YearFromTime`, `MonthFromTime`, `DateFromTime`, `WeekDay`, `HourFromTime` and its siblings, `MakeTime`, `MakeDay`, `MakeDate`, `TimeClip`, `MakeFullYear` | All of it, over `double` | Argument conversion order, storage of the time value |
 | Civil-day helpers | (used by Date, Temporal, time zones, formatting) | Leap year, month length, epoch days in both directions, weekday, day of year, ISO week, over `long` | (none) |
 | Local time | `LocalTime`, `UTC`, offset lookup, disambiguation of skipped and repeated times | A **provider interface** and the specification's disambiguation | **The provider**, which is engine policy (decision [SJL-D-19](../decisions.md#sjl-d-19)) |
-| Parsing | The Date Time String Format (normative); implementation-defined fallbacks | The normative grammar; Broiler.VM's fallback grammar and a strict dialect, as a **dialect parameter** | `ToString`/`ToPrimitive`, charging policy, the choice of dialect, and Broiler.JS's culture-dependent fallback (decision [SJL-D-17](../decisions.md#sjl-d-17)) |
+| Parsing | The Date Time String Format (normative); implementation-defined fallbacks | The normative grammar; Broiler.VM's fallback grammar, a strict dialect and, since 2027-01-01, the web's, as a **dialect parameter** | `ToString`/`ToPrimitive`, charging policy, the choice of dialect, and Broiler.JS's culture-dependent fallback (decision [SJL-D-17](../decisions.md#sjl-d-17)) |
 | Formatting | `toString`, `toDateString`, `toTimeString`, `toUTCString`, `toISOString` | The renderings | The `RangeError` for invalid dates; `toJSON`'s object protocol; routing `toLocale*` to Intl |
 
 ---
@@ -36,7 +36,8 @@ vectors.
   none, [JSD-0094](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0094-the-local-time-zone-a-composition-states.md).)* *(Corrected 2026-10-15 at SJL-6.1, [JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), rows of bundle `sjl-6-001`'s [correspondence](../../evidence/sjl-6-001/correspondence.md): UTC by omission: no `LocalTime`, `UTC` or offset member exists.
   JSD-0053 section 7 and JSD-0027 state the policy, and both records are Proposed. Each pair shares one
   delegate under two function objects)*
-- **Parsing.** `DateParseText` charges the text length, reads `±YYYYYY` (refusing `-000000`), and
+- **Parsing.** *(Since 2027-01-01 every text is read by the shared parser's web dialect, [JSC-367](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-367);
+  what follows is what was there before.)* `DateParseText` charges the text length, reads `±YYYYYY` (refusing `-000000`), and
   falls back to `DateParseTextual`. The fallback accepts the engine's own `toString` and
   `toUTCString` shapes. A doc comment in that region is stale: it says expanded years and legacy
   forms are refused. *(Corrected 2026-10-15 at SJL-6.1, [JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), rows of bundle `sjl-6-001`'s [correspondence](../../evidence/sjl-6-001/correspondence.md): the charge is the length plus one, through `JsEngine.Charge`, at entry.
@@ -148,6 +149,9 @@ public static class EcmaDateFormatter
 
 - **Broiler.VM's dialect**, which accepts its own `toString` and `toUTCString` outputs.
 - **A strict dialect**, the normative format only.
+- **The web's dialect**, `Web`, since 2027-01-01: what V8 reads, for pages are written against it. Broiler.VM
+  passes this one, and its earlier dialect is Broiler.JS's alone ([JSD-0072](../../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md)'s amendment,
+  [JSC-367](../../../src/Broiler.VM.Profile.JavaScript/docs/roadmap.corrections.md#jsc-367)).
 - **Broiler.JS's culture-dependent legacy parsing is not a shared dialect.** It stays in
   Broiler.JS's adapter, behind `DateParser`'s public shell, under decision
   [SJL-D-17](../decisions.md#sjl-d-17). Broiler.JS calls the shared strict and textual grammars

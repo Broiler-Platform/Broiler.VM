@@ -207,7 +207,10 @@ rather than a decision record.
 | [JSC-364](#jsc-364) | that local time is UTC in every realm | It is the zone the composition states, and UTC where it states none | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
 | [JSC-365](#jsc-365) | that a date text in none of the standard forms names a zone by `GMT` or `UTC` alone, and is otherwise read in local time | The zones mail may name, `-0500` and `EST` among them, are read too | [JSD-0094](decisions/0094-the-local-time-zone-a-composition-states.md); the owner's request of 2027-01-01 |
 | [JSC-366](#jsc-366) | that a date's string has ICU's U+202F because its parts do | Both have U+0020, and around a range's dash as well | [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md); the owner's request of 2027-01-01 |
+| [JSC-367](#jsc-367) | that a date text in none of the standard forms is read as this profile's renderings are written, and what is not understood in it is passed over | It is read as browsers read it: AM and PM, slash dates, an offset after a blank; and a word that means nothing after a number makes it no date | [JSD-0072](decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), amended; the owner's request of 2027-01-01 |
+| [JSC-368](#jsc-368) | that `RegExp` has no static properties but `escape` and `Symbol.species` | It has the legacy ones, `$1` to `$9`, `lastMatch` and the rest, as the proposal has them | [JSD-0096](decisions/0096-the-legacy-static-properties-of-regexp.md); the owner's request of 2027-01-01 |
 | [JSC-369](#jsc-369) | that the shared stream's four packages are `0.1.0-preview.16`, and the vectors pin at corpus revision 49 | They are `0.1.0-preview.18`, and the pin is at revision 50 | The publication by Broiler.ECMAScript's run 53197095638; the owner's request of 2027-01-01 |
+| [JSC-370](#jsc-370) | that the shared stream's four packages are `0.1.0-preview.18`, and the algorithms package a local copy above it | They are `0.1.0-preview.19`, and the committed feed is empty again | The publication by Broiler.ECMAScript's run 53215442466, the owner's |
 
 *(Added 2026-10-25, with JSC-319's row.)* The index holds rows for JSC-01 to JSC-80 and for JSC-319. JSC-81 to
 JSC-318 are not indexed here, and each is found by its heading below. *(Added 2026-10-26, with JSC-320's row: the
@@ -15094,6 +15097,34 @@ interpreter included, to the same fuel used at every line a program prints, whic
 
 **Authority and date.** [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md), and the owner's request of 2027-01-01, which takes back the ruling of 2026-11-09, "Follow CLDR, dated ruling", for these two characters.
 
+### JSC-367
+
+**Where:** `Date.parse` and the string constructor, `JsRealm.DateParseText`; [JSD-0072](decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md)'s choice of a dialect for them; and [JSC-365](#jsc-365), which worked around it.
+
+**What they said.** That a text in no form of the Date Time String Format is read by this profile's own dialect: months by name, `H:m:s`, numbers, `GMT` and `UTC`, and since JSC-365 the other zones mail may name. What the dialect does not know it passes over.
+
+**What was so.** `Dec 25, 1995 1:30 PM` was 01:30, `12:00:00 GMT +0100` was noon in Greenwich and `12:00:00 CET` noon wherever the reader is, each without a word. `2020/01/02`, `2020-1-2`, `January 2020`, `2020-01-02 10:20:30` and a time joined to its `Z` were no dates at all. Chromium reads the first two right, refuses the third, and reads the rest.
+
+**What replaced it.** The shared parser's web dialect, which reads as V8 does but for four kinds of text that JSD-0072's amendment names. JSC-365's search for a zone went with the old one.
+
+**What a program may notice.** A text that was read by passing over a word is no date now, and a two-digit year after a month's name is in this century or the last one: `Jan 1 70` is 1970 and was the year 70. `2020-01-02T10:20:30.5` and an offset without its colon are read. `GMT` before the first number is passed over, as in Chromium.
+
+**What it does not change.** The charge, which is the text's length and one. What the format itself says. And this profile's renderings, which read back in every year.
+
+**Authority and date.** ECMA-262 21.4.3.2 leaves these texts to the implementation. Corpus revision 51's vectors; the dataset [`src/tests/cldr/localtime`](../../tests/cldr/localtime/README.md), its lines `text`; and the owner's request of 2027-01-01.
+
+### JSC-368
+
+**Where:** the constructor `JsRealm.RegExp.cs` builds, `RegExp.prototype.compile`, and [`support.md`](support.md)'s row of the proposals this profile does not have.
+
+**What they said.** Nothing of the legacy static properties: they were absent, and test262's 26 programs about them were skipped with the proposal's name.
+
+**What replaced it.** The proposal, whole, by [JSD-0096](decisions/0096-the-legacy-static-properties-of-regexp.md). `compile` refuses a RegExp of another realm and one a subclass made, which it took before.
+
+**What it does not change.** What any match finds, and what a program that reads none of the properties is charged.
+
+**Authority and date.** The proposal at `e4257f8e`, its tests in test262, and the owner's request of 2027-01-01.
+
 ### JSC-369
 
 **Where:** the records of the four packages of the shared stream this repository admits: `Directory.Packages.props`, the allow-list, rule I1's two witnesses, [the feed's README](../../../eng/packages/README.md), the notices' rows, [`packages.md`](packages.md) and
@@ -15108,3 +15139,16 @@ which is [JSC-366](#jsc-366). The syntax library builds its semantic model faste
 **What it does not change.** What any package depends on, but for the version of the shared ones; and the admission scope.
 
 **Authority and date.** The publication by Broiler.ECMAScript's run 53197095638, on the owner's word of 2027-01-01, "Publish the packages"; and [JSD-0095](decisions/0095-dates-are-written-with-plain-spaces.md).
+
+### JSC-370
+
+**Where:** the records [JSC-369](#jsc-369) names, but for the pin of the vectors, and [JSD-0072](decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md)'s amendment.
+
+**What they said.** Three of the packages are `0.1.0-preview.18`. `Broiler.ECMAScript.Algorithms` is `0.1.0-preview.18.1`, packed locally for [JSC-367](#jsc-367) and held in [the committed feed](../../../eng/packages/README.md) until a version with the web's reading of a date's text is published.
+
+**What replaced it.** All four are `0.1.0-preview.19`, published to nuget.org on 2027-01-01 from Broiler.ECMAScript `5f8b7a68` (tag `ecmascript-v0.1.0-preview.19`), the merge of Broiler-Platform/Broiler.ECMAScript#8. The algorithms package has the code of the local copy, and the other three have `0.1.0-preview.18`'s. The copy and its pin have left the feed. The
+vectors stay pinned at `66e1f819`, a parent of that merge, whose corpus is the same. The baseline is taken again as bundle [JS-10-028](evidence/js-10-028/README.md).
+
+**What it does not change.** Any answer of this profile, what a package depends on but for the versions, and the admission scope.
+
+**Authority and date.** The publication by Broiler.ECMAScript's run 53215442466, the owner's; 2027-01-02.

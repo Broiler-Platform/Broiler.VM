@@ -276,7 +276,7 @@ threw/a-class-called-without-new.js|1|cannot be invoked without 'new'
 #
 # The counts are pinned rather than left open. A sweep that silently stopped reading half the tree
 # would still exit 0, and a row asserting only the exit code would pass over it.
-runs|0|# Completed: 160
+runs|0|# Completed: 161
 threw|1|# Faulted: 3
 
 # THE CLASS BODY ITSELF, which moved from refused-by-name to admitted on 2026-09-04. Every value
@@ -1066,6 +1066,12 @@ runs/regexp-pattern-modifiers.js|0|true:false / true:false / true:false:false / 
 # the nesting limit (JSD-0081, rows S1, S10, M4, M7, T2 and T3, and decisions D7 and D41).
 runs/regexp-corrections-of-the-shared-library.js|0|{"y":"2026","m":"12"} / {"y":[3,7],"m":[0,2]} / 12.2026,12.2026 / x:undefined / SyntaxError / null / 1,1,2,1,2 / 0,0,0 / 2 / null / [/] \/ \n (?:) / true,SyntaxError
 
+# WHAT THE LAST MATCH LEFT BEHIND (2027-01-01, JSD-0096). `RegExp.$1`, `lastMatch` and the rest, in each form, since
+# a pattern has machine code of its own in the last; what `input` keeps, whom they answer, a subclass's match, another
+# realm's, `compile`, and their removal.
+runs/the-legacy-static-properties-of-regexp.js|0|::::::: / abcd:bc:c:a:d:b:: / abd:b::a:d:b:: / abd / 9a / aXbXc:X::aXb:c::: / xaxab / a,b;c:;:;:a,b:c:;:: / abc:::ab:c::: / zyz:z:::yz::: / a-b:-:-:a:b:-:: / xyx:x::xy:::: / pqp:p:p:pq::p:: / pq / stringp / TypeError / p / a / TypeErrorTypeError / TypeError TypeError / set TypeError / k:k:k:::k:: / k, / k,o / TypeErrorTypeError/b//c/ / true false|out
+--no-ubc runs/the-legacy-static-properties-of-regexp.js|0|::::::: / abcd:bc:c:a:d:b:: / abd:b::a:d:b:: / abd / 9a / aXbXc:X::aXb:c::: / xaxab / a,b;c:;:;:a,b:c:;:: / abc:::ab:c::: / zyz:z:::yz::: / a-b:-:-:a:b:-:: / xyx:x::xy:::: / pqp:p:p:pq::p:: / pq / stringp / TypeError / p / a / TypeErrorTypeError / TypeError TypeError / set TypeError / k:k:k:::k:: / k, / k,o / TypeErrorTypeError/b//c/ / true false|out
+--native runs/the-legacy-static-properties-of-regexp.js|0|::::::: / abcd:bc:c:a:d:b:: / abd:b::a:d:b:: / abd / 9a / aXbXc:X::aXb:c::: / xaxab / a,b;c:;:;:a,b:c:;:: / abc:::ab:c::: / zyz:z:::yz::: / a-b:-:-:a:b:-:: / xyx:x::xy:::: / pqp:p:p:pq::p:: / pq / stringp / TypeError / p / a / TypeErrorTypeError / TypeError TypeError / set TypeError / k:k:k:::k:: / k, / k,o / TypeErrorTypeError/b//c/ / true false|out
 # A SLASH IS READ BY WHAT ITS BRACKET CLOSED (2026-10-03). After a block, a declaration's body or a
 # statement head a `/` opens a regular expression; after a value it divides, and a contextual
 # keyword before it is a name. The values are the comparison engine's *(JSC-245)*.

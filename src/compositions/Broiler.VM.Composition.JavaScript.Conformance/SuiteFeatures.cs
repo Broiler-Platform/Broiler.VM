@@ -88,6 +88,10 @@ internal sealed record SuiteFeatures(
     /// records the admission again.
     /// </para>
     /// <para>
+    /// The legacy static properties of <c>RegExp</c>, <c>legacy-regexp</c>, were admitted by JSD-0096 on 2027-01-01,
+    /// with what the proposal changes in <c>RegExp.prototype.compile</c>, which two of its tests are about.
+    /// </para>
+    /// <para>
     /// <b>An entry needs a record, and the record is named beside it</b>, so this set cannot grow
     /// the way JSD-0018 feared a hand-written list would: quietly, whenever something failed. It can
     /// only move tests from the skipped column into the scored ones, never out of them. The
@@ -104,6 +108,7 @@ internal sealed record SuiteFeatures(
             ["Intl.Era-monthcode"] = "JSD-0056",
             ["canonical-tz"] = "JSD-0082",
             ["regexp-duplicate-named-groups"] = "JSD-0081",
+            ["legacy-regexp"] = "JSD-0096",
         };
 
     /// <summary>The proposed flags a <c>--test262</c> run skips: every proposal not admitted.</summary>

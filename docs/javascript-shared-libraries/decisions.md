@@ -793,6 +793,13 @@ Broiler.JS plan (SJL-0.5), and listed in ADR 0014 (SJL-0.2).
 
 **Confirmed 2026-12-27, by the owner, at SJL-16** (answer 246a).
 
+*(Noted 2027-01-01.)* The shared date parser has a third dialect, `DateParseDialect.Web`, which reads what web browsers read,
+slash dates among it, and Broiler.VM passes it: the amendment of
+[JSD-0072](../../src/Broiler.VM.Profile.JavaScript/docs/decisions/0072-date-algorithms-move-to-the-shared-algorithms-library.md), which chose the
+dialects. It is a parameter of a shared operation, as the recommendation has it, over texts ECMA-262 21.4.3.2 leaves to the
+implementation, and none of the extensions above: Broiler.JS's heuristics and its culture-dependent parse stay there, and what
+it answers does not change.
+
 <a id="sjl-d-18"></a>
 ### SJL-D-18 — Whole-runtime unification is not planned
 

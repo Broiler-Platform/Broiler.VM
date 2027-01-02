@@ -1491,7 +1491,10 @@ public sealed class ReviewRecordRuleTests
         // AND THE ZONE A COMPOSITION STATES (2027-01-01, JSD-0094) ADDED ONE: the profile's JsLocalTimeZone.cs, which
         // finds the zone's offset and name for Date, Intl and Temporal.Now. Nothing in it has been read by a human. The
         // count read 346 before.
-        Assert.Equal(347, AssuranceSources.Files.Count);
+        //
+        // AND WHAT A MATCH LEAVES BEHIND (2027-01-01, JSD-0096) ADDED ONE: the profile's JsRealm.RegExp.Legacy.cs, the legacy
+        // static properties of RegExp. Nothing in it has been read by a human. The count read 347 before.
+        Assert.Equal(348, AssuranceSources.Files.Count);
         Assert.All(
             AssuranceSources.Files,
             static file => Assert.Contains(

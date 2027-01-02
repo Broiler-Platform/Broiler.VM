@@ -5,7 +5,7 @@ GENERATED - DO NOT EDIT MANUALLY. Regenerate with
 `CODE-ASSURANCE.md`, `assurance.manifest.json` and every generated source header from the
 product tree.
 
-> **Status: PENDING.** Human-reviewed: 0 of 7035 relevant units. No package
+> **Status: PENDING.** Human-reviewed: 0 of 7042 relevant units. No package
 > may be published from this component, no RID claimed and no milestone accepted until every
 > relevant unit carries a decision, which is update rule 8 in the status ledger.
 
@@ -78,13 +78,13 @@ date, any annotation is malformed or any generated artefact is stale.
 
 | Metric | Value |
 |---|---:|
-| Files scanned | 347 |
-| Code units | 12475 |
-| Relevant | 7035 |
-| Exempt | 5440 |
-| Assessed | 7035 of 7035 (100%) |
-| Human reviewed | 0 of 7035 (0%) |
-| Unverified | 7035 |
+| Files scanned | 348 |
+| Code units | 12487 |
+| Relevant | 7042 |
+| Exempt | 5445 |
+| Assessed | 7042 of 7042 (100%) |
+| Human reviewed | 0 of 7042 (0%) |
+| Unverified | 7042 |
 | Aliases naming a decision | 0 |
 
 ## 4. Review States
@@ -96,11 +96,11 @@ annotations and the current fingerprints; nothing stores them.
 |---|---:|
 | NEW | 0 |
 | AI_ASSESSED | 0 |
-| HUMAN_PENDING | 7035 |
+| HUMAN_PENDING | 7042 |
 | HUMAN_APPROVED_PENDING_FINGERPRINT | 0 |
 | VERIFIED | 0 |
 | STALE | 0 |
-| EXEMPT | 5440 |
+| EXEMPT | 5445 |
 
 ## 5. Aliases In The Tree
 
@@ -319,7 +319,7 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Clone.cs` | 53 | 36 | 17 | 36 | Low | High | 22/22 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.CollectionIterators.cs` | 4 | 4 | 0 | 4 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Collections.cs` | 36 | 29 | 7 | 29 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.Date.cs` | 29 | 20 | 9 | 20 | Low | Medium | 1/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.Date.cs` | 27 | 18 | 9 | 18 | Low | Medium | 1/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.DateTimeFormat.cs` | 25 | 20 | 5 | 20 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.DisplayNames.cs` | 10 | 7 | 3 | 7 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Disposal.cs` | 57 | 36 | 21 | 36 | Low | High | 6/6 |
@@ -344,8 +344,9 @@ relevant units in a state that blocks a release.
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Promise.cs` | 36 | 30 | 6 | 30 | Low | High | 3/3 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Proxy.cs` | 8 | 6 | 2 | 6 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Reflect.cs` | 6 | 6 | 0 | 6 | Low | Medium | 0/0 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` | 40 | 29 | 11 | 29 | Low | High | 2/2 |
-| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.cs` | 63 | 48 | 15 | 48 | Medium | High | 1/1 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Legacy.cs` | 12 | 9 | 3 | 9 | Low | Medium | 0/0 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.Matcher.cs` | 41 | 29 | 12 | 29 | Low | High | 2/2 |
+| `src/Broiler.VM.Profile.JavaScript/JsRealm.RegExp.cs` | 64 | 48 | 16 | 48 | Medium | High | 1/1 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.RelativeTimeFormat.cs` | 11 | 8 | 3 | 8 | Low | Low | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.Segmenter.cs` | 24 | 13 | 11 | 13 | Low | Medium | 0/0 |
 | `src/Broiler.VM.Profile.JavaScript/JsRealm.ShadowRealm.cs` | 7 | 5 | 2 | 5 | Low | High | 2/2 |
@@ -4353,7 +4354,7 @@ The assessments the decisions are recorded beside are machine-written and unread
 assessment is a comment, so downgrading one moves no fingerprint anywhere, which exclusions
 EX-65 and EX-76 record.
 
-That is not a figure of speech. 6896 of the 7035 assessed units declare
+That is not a figure of speech. 6903 of the 7042 assessed units declare
 `Origin=AI`, and the records this component implements were drafted the same way. An
 adversarial pass over the work confirmed findings and they were corrected, which is a check
 on it and not an independent judgement of it. Reading a declaration is the only thing that
